@@ -234,6 +234,11 @@ html.eg .rv.in{opacity:1;transform:none}
 .hero-portrait strong{font:600 clamp(17px,2vw,21px)/1.4 "Hind Siliguri",sans-serif;color:#f3dd9f}
 .hero-portrait span{font-size:13px;line-height:1.5;color:#c9c1b1}
 @media(max-width:700px){.hero .hg{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}.hero-portrait{width:min(78%,310px);margin:0 auto}}
+
+/* Center the incomplete rows in each team group instead of leaving them left-aligned. */
+.tm>figure:nth-of-type(6),.tm>figure:nth-of-type(8),.tm>figure:nth-of-type(11){grid-column-start:2}
+@media(max-width:900px){.tm>figure:nth-of-type(6),.tm>figure:nth-of-type(8),.tm>figure:nth-of-type(11){grid-column-start:auto}}
+@media(max-width:640px){.tm>figure:nth-of-type(10),.tm>figure:nth-of-type(13){grid-column-start:2}}
 </style>
 </head><body>
 <header><div class="w nv"><a class="lg" href="#top"><span class="e">Talukdar Legal Clinic</span><span class="b">তালুকদার লিগ্যাল ক্লিনিক</span><i>.</i></a>
