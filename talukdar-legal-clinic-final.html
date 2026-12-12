@@ -62,6 +62,8 @@ footer{background:var(--ink);color:#8a8aa8;padding:30px 0 calc(30px + 60px);font
 
 .bar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:none;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);border-top:1px solid #2f2f4d;color:#fff}.bar a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;border:0;padding:3px 14px}@media(max-width:940px){.bar{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.tlc-lang-changing main,html.tlc-lang-changing header,html.tlc-lang-changing footer{opacity:.72;transition:opacity .12s ease}
+main,header,footer{transition:opacity .12s ease}
 
 /* === TALUKDAR LEGAL CLINIC — PREMIUM EDITORIAL REDESIGN === */
 :root{--bg:#071329;--tx:#f5f7fc;--mu:#aebbd0;--tint:#0d2040;--ln:rgba(167,190,225,.18);--ink:#030b19;--blue:#3478ff;--sun:#d9b978;color-scheme:dark}
@@ -265,9 +267,9 @@ html.eg .rv.in{opacity:1;transform:none}
 var d=document.documentElement,n=document.getElementById('n'),g=document.getElementById('bg');
 function fmt(el,v){el.textContent=new Intl.NumberFormat(d.lang=='bn'?'bn-BD':'en-US').format(v)+'+'}
 var ns=document.querySelectorAll('[data-n]');
-function setL(l){d.lang=l;d.setAttribute('data-lang',l);document.title=l=='bn'?'তালুকদার লিগ্যাল ক্লিনিক | Talukdar Legal Clinic':'Talukdar Legal Clinic | তালুকদার লিগ্যাল ক্লিনিক';ns.forEach(function(e){if(e.dataset.done)fmt(e,+e.dataset.n)})}
+function setL(l){d.lang=l;d.setAttribute('data-lang',l);d.setAttribute('lang',l);document.title=l=='bn'?'তালুকদার লিগ্যাল ক্লিনিক | Talukdar Legal Clinic':'Talukdar Legal Clinic | তালুকদার লিগ্যাল ক্লিনিক';ns.forEach(function(e){if(e.dataset.done)fmt(e,+e.dataset.n)})}
 var s=null;try{s=localStorage.getItem('tlc-lang')}catch(e){}setL(s=='en'?'en':'bn');
-document.getElementById('lb').onclick=function(){var l=d.lang=='bn'?'en':'bn';setL(l);try{localStorage.setItem('tlc-lang',l)}catch(e){}};
+document.getElementById('lb').onclick=function(){var l=d.lang=='bn'?'en':'bn';d.classList.add('tlc-lang-changing');setL(l);d.setAttribute('lang',l);this.setAttribute('aria-label',l=='bn'?'Switch to English':'বাংলায় পরিবর্তন করুন');setTimeout(function(){d.classList.remove('tlc-lang-changing')},140);try{localStorage.setItem('tlc-lang',l)}catch(e){}};
 g.onclick=function(){g.setAttribute('aria-expanded',n.classList.toggle('o'))};n.onclick=function(e){if(e.target.closest('a')){n.classList.remove('o');g.setAttribute('aria-expanded',false)}};
 function run(e){var t=+e.dataset.n,s0=performance.now();e.dataset.done=1;(function f(now){var p=Math.min(1,(now-s0)/1400);fmt(e,Math.round(t*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(s0)}
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})},{threshold:.4});ns.forEach(function(e){io.observe(e)})}else ns.forEach(function(e){e.dataset.done=1;fmt(e,+e.dataset.n)});
