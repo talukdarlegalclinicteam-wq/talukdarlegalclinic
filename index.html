@@ -184,17 +184,8 @@ nav a:hover:after,nav a.act:after{transform:scaleX(1)}nav a.act{color:var(--gold
 .tm figure.maulana-card .team-contact-detail{font-size:12px;letter-spacing:.06em;color:var(--gold)}
 @media(max-width:640px){.tm figure.team-card img{width:calc(100% - 20px);margin:10px 10px 0}.tm figure.team-card h3{margin:11px 11px 4px}.tm figure.team-card p{margin:0 11px}.tm figure.maulana-card .team-contact-detail{font-size:11px}}
 .tm figure.team-card{will-change:transform;transform-style:preserve-3d}
-/* hero: sun disc + Eye of Horus */
-.eg-emblem{position:absolute;z-index:0;right:max(1vw,calc(50% - 610px));top:50%;width:min(44vw,540px);aspect-ratio:1;margin-top:calc(min(44vw,540px)/-2);pointer-events:none}
-.eg-emblem-in{width:100%;height:100%;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .25s ease-out}
-.eg-emblem svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 30px rgba(217,183,120,.22))}
-.eg-rays,.eg-ring2{transform-box:fill-box;transform-origin:center}
-.eg-rays{animation:egspin 120s linear infinite}.eg-ring2{animation:egspin 70s linear infinite reverse}
-.eg-eye{animation:egpulse 5.5s ease-in-out infinite}
-@keyframes egspin{to{transform:rotate(360deg)}}
-@keyframes egpulse{0%,100%{opacity:.88}50%{opacity:1;filter:drop-shadow(0 0 10px rgba(243,221,159,.7))}}
-@media(max-width:820px){.eg-emblem{width:92vw;margin-top:calc(92vw/-2 - 10vw);right:-26vw;opacity:.3}}
 /* gold dust, scroll progress */
+@keyframes egspin{to{transform:rotate(360deg)}}
 .eg-dust{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .eg-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--turq),var(--gold),var(--lapis));box-shadow:0 0 12px rgba(217,183,120,.6);pointer-events:none}
 /* reveal on scroll (only when JS confirms support) */
@@ -226,10 +217,16 @@ html.eg .rv.in{opacity:1;transform:none}
 .note{max-width:1220px;margin:18px auto 0!important;padding:0 28px;font-size:13px}
 @media(max-width:480px){.note{padding:0 19px}}
 
-/* Center the incomplete rows in each team group instead of leaving them left-aligned. */
-.tm>figure:nth-of-type(6),.tm>figure:nth-of-type(8),.tm>figure:nth-of-type(11){grid-column-start:2}
-@media(max-width:900px){.tm>figure:nth-of-type(6),.tm>figure:nth-of-type(8),.tm>figure:nth-of-type(11){grid-column-start:auto}}
-@media(max-width:640px){.tm>figure:nth-of-type(10),.tm>figure:nth-of-type(13){grid-column-start:2}}
+.tm{grid-auto-flow:row}
+.tm>figure.team-card{grid-column:auto}
+.tm>figure.team-card.founder-feature{grid-column:1/-1}
+@media(min-width:901px){
+.tm>figure.team-card:nth-of-type(11){grid-column:1}
+.tm>figure.team-card:nth-of-type(12){grid-column:2}
+.tm>figure.team-card:nth-of-type(13){grid-column:3}
+.tm>figure.team-card:nth-of-type(14){grid-column:4}
+}
+@media(max-width:900px){.tm{grid-auto-columns:minmax(0,1fr)}.tm>figure.team-card{min-width:0}}
 </style>
 </head><body>
 <header><div class="w nv"><a class="lg" href="#top"><span class="e">Talukdar Legal Clinic</span><span class="b">তালুকদার লিগ্যাল ক্লিনিক</span><i>.</i></a>
@@ -276,25 +273,10 @@ document.querySelectorAll('.sl button').forEach(function(b){b.onclick=function()
 </script><script>
 (function(){
 var D=document,H=D.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* hero emblem */
-var hero=D.querySelector('.hero');
-if(hero){
- var r='';for(var i=0;i<48;i++){r+='<line x1="200" y1="46" x2="200" y2="'+(46+(i%2?14:30))+'" transform="rotate('+(i*7.5)+' 200 200)"/>'}
- var s='<svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="egl"><stop offset="0" stop-color="#2a63c9" stop-opacity=".5"/><stop offset="1" stop-color="#2a63c9" stop-opacity="0"/></radialGradient><radialGradient id="egg"><stop offset="0" stop-color="#ffecb8"/><stop offset="1" stop-color="#c79a4a"/></radialGradient></defs>'
- +'<circle cx="200" cy="200" r="158" fill="url(#egl)"/>'
- +'<g class="eg-rays" stroke="#d9b778" stroke-width="1.4" stroke-linecap="round" opacity=".7">'+r+'</g>'
- +'<g class="eg-ring2" fill="none"><circle cx="200" cy="200" r="132" stroke="#d9b778" stroke-opacity=".55" stroke-dasharray="2 7"/><circle cx="200" cy="200" r="118" stroke="#2bb3a3" stroke-opacity=".5"/></g>'
- +'<circle cx="200" cy="200" r="104" fill="rgba(4,18,18,.35)" stroke="#d9b778" stroke-opacity=".6"/>'
- +'<g class="eg-eye"><circle cx="200" cy="200" r="46" fill="url(#egg)" opacity=".92"/><circle cx="200" cy="200" r="60" fill="none" stroke="#d9b778" stroke-opacity=".55" stroke-width="1.5"/></g></svg>';
- var e=D.createElement('div');e.className='eg-emblem';e.setAttribute('aria-hidden','true');e.innerHTML='<div class="eg-emblem-in">'+s+'</div>';hero.appendChild(e);
- var inn=e.firstChild;
- if(!rm&&matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',function(ev){inn.style.setProperty('--px',((ev.clientX/innerWidth-.5)*-28)+'px');H.style.setProperty('--pyo',((ev.clientY/innerHeight-.5)*-18)+'px')});
-}
 /* progress bar + parallax */
 var pg=D.createElement('div');pg.className='eg-prog';D.body.appendChild(pg);
 var tk=false;
-function sc(){tk=false;var m=D.documentElement.scrollHeight-innerHeight,y=scrollY;pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';
- var em=D.querySelector('.eg-emblem-in');if(em&&!rm&&y<1000)em.style.setProperty('--py',(y*.16)+'px')}
+function sc(){tk=false;var m=D.documentElement.scrollHeight-innerHeight,y=scrollY;pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')'}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(sc)}},{passive:true});sc();
 /* gold dust */
 if(!rm){
